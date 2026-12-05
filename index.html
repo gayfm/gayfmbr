@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GAY FM BRASIL — Rádio online 24h no ar</title>
+  <meta
+    name="description"
+    content="Ouça a GAY FM BRASIL ao vivo: música, orgulho e comunidade 24 horas por dia. Programação, locutores e pedidos musicais dos ouvintes."
+  />
+  <meta property="og:title" content="GAY FM BRASIL — Rádio online 24h no ar" />
+  <meta
+    property="og:description"
+    content="A rádio que toca o orgulho. Ao vivo, todos os dias, para todo o Brasil."
+  />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="icon"
+    href="https://media.base44.com/images/public/6b0f65106dbc6eda104392da/47e96d9a839ab4dd7133aacf31ee8734_logo.png/v1/fit/w_180,h_180/47e96d9a839ab4dd7133aacf31ee8734_logo.png"
+  />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['"Bricolage Grotesque"', 'sans-serif'],
+            display: ['"Instrument Serif"', 'serif'],
+            sans: ['"Manrope"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Manrope', sans-serif;
+      background-color: #0A0A0C;
+      color: #F4F4F9;
+    }
+
+    .rainbow-line {
+      background: linear-gradient(
+        90deg,
+        #FF007A 0%,
+        #FF8A00 22%,
+        #CCFF00 45%,
+        #00E0A4 70%,
+        #7000FF 100%
+      );
+    }
+
+    .glow-rose {
+      box-shadow: 0 0 45px rgba(255, 0, 122, 0.35);
+    }
+
+    @keyframes marqueeScroll {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .marquee-track {
+      animation: marqueeScroll 28s linear infinite;
+    }
+
+    @keyframes eqPulse {
+      0%, 100% {
+        transform: scaleY(0.35);
+      }
+      50% {
+        transform: scaleY(1);
+      }
+    }
+
+    .eq-playing span {
+      animation: eqPulse 0.9s ease-in-out infinite;
+      transform-origin: bottom;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#0A0A0C] text-[#F4F4F9] pb-24">
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#0A0A0C]/75 backdrop-blur-xl">
+    <div class="rainbow-line absolute inset-x-0 top-0 h-[2px]" aria-hidden="true"></div>
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-3.5 lg:px-10">
+      <a href="#no-ar" class="flex items-center gap-2.5">
+        <span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#FF007A]">
+          <span class="h-2.5 w-2.5 rounded-full bg-[#0A0A0C]"></span>
+        </span>
+        <span class="font-heading text-[13px] font-extrabold uppercase tracking-[0.22em]">
+          Gay FM <span class="text-[#CCFF00]">Brasil</span>
+        </span>
+      </a>
+
+      <nav class="hidden items-center gap-8 md:flex">
+        <a href="#no-ar" class="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/55 transition hover:text-[#CCFF00]">No ar</a>
+        <a href="#programacao" class="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/55 transition hover:text-[#CCFF00]">Programação</a>
+        <a href="#locutores" class="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/55 transition hover:text-[#CCFF00]">Locutores</a>
+        <a href="#pedidos" class="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/55 transition hover:text-[#CCFF00]">Pedidos</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          data-radio-toggle
+          class="flex h-10 items-center gap-2 rounded-full bg-[#CCFF00] px-4 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#0A0A0C] transition hover:brightness-110"
+        >
+          <span data-header-label>Ouvir</span>
+        </button>
+
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+          class="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/70 md:hidden"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" x2="20" y1="12" y2="12"></line>
+            <line x1="4" x2="20" y1="6" y2="6"></line>
+            <line x1="4" x2="20" y1="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden border-t border-white/10 bg-[#0A0A0C]/95 px-6 py-4 md:hidden">
+      <div class="flex flex-col gap-3">
+        <a href="#no-ar" class="mobile-link py-1 text-xs font-semibold uppercase tracking-[0.2em] text-white/75 hover:text-[#CCFF00]">No ar</a>
+        <a href="#programacao" class="mobile-link py-1 text-xs font-semibold uppercase tracking-[0.2em] text-white/75 hover:text-[#CCFF00]">Programação</a>
+        <a href="#locutores" class="mobile-link py-1 text-xs font-semibold uppercase tracking-[0.2em] text-white/75 hover:text-[#CCFF00]">Locutores</a>
+        <a href="#pedidos" class="mobile-link py-1 text-xs font-semibold uppercase tracking-[0.2em] text-white/75 hover:text-[#CCFF00]">Pedidos</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO / NO AR -->
+    <section id="no-ar" class="relative isolate scroll-mt-24 overflow-hidden">
+      <div class="absolute inset-0 -z-10">
+        <img
+          src="https://media.base44.com/images/public/6b0f65106dbc6eda104392da/acb1fc8885285110dad8b4c0118c7b6e_generated_758efffd.png"
+          alt="Capa da GAY FM BRASIL"
+          class="h-full w-full object-cover opacity-40"
+        />
+        <div class="absolute inset-0 bg-gradient-to-b from-[#0A0A0C]/70 via-[#0A0A0C]/85 to-[#0A0A0C]"></div>
+        <div class="absolute -left-40 top-0 h-[520px] w-[520px] rounded-full bg-[#FF007A]/25 blur-[150px]"></div>
+        <div class="absolute -right-32 top-32 h-[440px] w-[440px] rounded-full bg-[#7000FF]/40 blur-[150px]"></div>
+      </div>
+
+      <div class="mx-auto max-w-7xl px-6 pb-14 pt-20 sm:pt-24 lg:px-10 lg:pb-20 lg:pt-28">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="inline-flex items-center gap-2 rounded-full border border-[#FF007A]/40 bg-[#FF007A]/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.24em] text-[#FF007A]">
+            <span class="relative flex h-1.5 w-1.5">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FF007A]"></span>
+              <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#FF007A]"></span>
+            </span>
+            Ao vivo 24h
+          </span>
+          <span class="text-[10px] uppercase tracking-[0.24em] text-white/45">Rádio online · Brasil</span>
+        </div>
+
+        <h1 class="mt-7 font-heading text-[20vw] font-extrabold uppercase leading-[0.78] tracking-[-0.04em] sm:text-[8rem] lg:text-[10rem]">
+          Gay FM
+          <span class="mt-2 block font-display text-[17vw] font-normal italic leading-[0.82] tracking-[-0.01em] text-[#CCFF00] sm:text-[7rem] lg:text-[8.5rem]">
+            Brasil
+          </span>
+        </h1>
+
+        <div class="mt-10 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
+          <div>
+            <p class="max-w-md text-base leading-relaxed text-white/65 sm:text-lg">
+              Dá o play e vem brilhar! Pop, eletrônica e as divas de sempre, 24 horas no ar — a pista é sua.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-5">
+              <div class="glow-rose rounded-full bg-gradient-to-br from-[#FF007A] via-[#CCFF00] to-[#7000FF] p-[3px]">
+                <button
+                  type="button"
+                  data-radio-toggle
+                  aria-label="Ouvir a rádio ao vivo"
+                  class="group relative flex h-24 w-24 items-center justify-center rounded-full bg-[#FF007A] text-white transition duration-300 hover:scale-105 active:scale-95 sm:h-28 sm:w-28"
+                >
+                  <svg data-hero-play class="ml-1.5 h-10 w-10 fill-current" viewBox="0 0 24 24">
+                    <polygon points="6 3 20 12 6 21 6 3"></polygon>
+                  </svg>
+                  <svg data-hero-pause class="hidden h-10 w-10 fill-current" viewBox="0 0 24 24">
+                    <rect x="6" y="4" width="4" height="16"></rect>
+                    <rect x="14" y="4" width="4" height="16"></rect>
+                  </svg>
+                </button>
+              </div>
+
+              <div>
+                <p class="font-heading text-sm font-bold uppercase tracking-[0.18em]" data-hero-status>Ouvir ao vivo</p>
+                <p class="mt-1 text-xs text-white/45">Transmissão contínua · qualidade alta</p>
+              </div>
+
+              <a
+                href="#pedidos"
+                class="rounded-full border border-white/15 px-5 py-3 text-[11px] font-bold uppercase tracking-[0.18em] text-white/75 transition hover:border-[#CCFF00] hover:text-[#CCFF00]"
+              >
+                Pedir música
+              </a>
+            </div>
+          </div>
+
+          <div class="rounded-[1.75rem] border border-white/10 bg-white/[0.05] p-4 backdrop-blur-xl">
+            <div class="flex items-center gap-4">
+              <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#FF007A]/15">
+                <div id="eq-bars" class="flex items-end gap-[3px]" aria-hidden="true">
+                  <span class="h-3 w-[3px] rounded-full opacity-75" style="animation-delay:0ms;background-color:#FF007A;"></span>
+                  <span class="h-5 w-[3px] rounded-full opacity-75" style="animation-delay:120ms;background-color:#FF8A00;"></span>
+                  <span class="h-4 w-[3px] rounded-full opacity-75" style="animation-delay:240ms;background-color:#CCFF00;"></span>
+                  <span class="h-6 w-[3px] rounded-full opacity-75" style="animation-delay:60ms;background-color:#00E0A4;"></span>
+                  <span class="h-3 w-[3px] rounded-full opacity-75" style="animation-delay:180ms;background-color:#7000FF;"></span>
+                </div>
+              </div>
+              <div class="min-w-0 flex-1">
+                <p class="text-[10px] font-bold uppercase tracking-[0.28em] text-[#CCFF00]">Tocando agora</p>
+                <p id="now-playing-title" class="mt-1 truncate font-heading text-lg font-semibold leading-tight">Transmissão ao vivo</p>
+                <p id="now-playing-artist" class="truncate text-sm text-white/55">GAY FM BRASIL</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MARQUEE -->
+      <div class="relative overflow-hidden border-y border-[#0A0A0C] bg-[#CCFF00] py-3">
+        <div class="marquee-track flex w-max items-center">
+          <div class="flex items-center">
+            <span class="flex items-center gap-6 whitespace-nowrap px-6 font-heading text-xs font-extrabold uppercase tracking-[0.3em] text-[#0A0A0C] sm:text-sm">Orgulho <span class="text-[#FF007A]">✦</span></span>
+            <span class="flex items-center gap-6 whitespace-nowrap px-6 font-heading text-xs font-extrabold uppercase tracking-[0.3em] text-[#0A0A0C] sm:text-sm">Música <span class="text-[#FF007A]">✦</span></span>
+            <span class="flex items-center gap-6 whitespace-nowrap px-6 font-heading text-xs font-extrabold uppercase tracking-[0.3em] text-[#0A0A0C] sm:text-sm">Comunidade <span class="text-[#FF007A]">✦</span></span>
+            <span class="flex items-center gap-6 whitespace-nowrap px-6 font-heading text-xs font-extrabold uppercase tracking-[0.3em] text-[#0A0A0C] sm:text-sm">24h no ar <span class="text-[#FF007A]">✦</span></span>
+            <span class="flex items-center gap-6 whitespace-nowrap px-6 font-heading text-xs font-extrabold uppercase tracking-[0.3em] text-[#0A0A0C] sm:text-sm">Feita no Brasil <span class="text-[#FF007A]">✦</span></span>
+            <span class="flex items-center gap-6 whitespace-nowrap px-6 font-heading text-xs font-extrabold uppercase tracking-[0.3em] text-[#0A0A0C] sm:text-sm">Sem pausa <span class="text-[#FF007A]">✦</span></span>
+          </div>
+          <div class="flex items-center" aria-hidden="true">
+            <span class="flex items-center gap-6 whitespace-nowrap px-6 font-heading text-xs font-extrabold uppercase tracking-[0.3em] text-[#0A0A0C] sm:text-sm">Orgulho <span class="text-[#FF007A]">✦</span></span>
+            <span class="flex items-center gap-6 whitespace-nowrap px-6 font-heading text-xs font-extrabold uppercase tracking-[0.3em] text-[#0A0A0C] sm:text-sm">Música <span class="text-[#FF007A]">✦</span></span>
+            <span class="flex items-center gap-6 whitespace-nowrap px-6 font-heading text-xs font-extrabold uppercase tracking-[0.3em] text-[#0A0A0C] sm:text-sm">Comunidade <span class="text-[#FF007A]">✦</span></span>
+            <span class="flex items-center gap-6 whitespace-nowrap px-6 font-heading text-xs font-extrabold uppercase tracking-[0.3em] text-[#0A0A0C] sm:text-sm">24h no ar <span class="text-[#FF007A]">✦</span></span>
+            <span class="flex items-center gap-6 whitespace-nowrap px-6 font-heading text-xs font-extrabold uppercase tracking-[0.3em] text-[#0A0A0C] sm:text-sm">Feita no Brasil <span class="text-[#FF007A]">✦</span></span>
+            <span class="flex items-center gap-6 whitespace-nowrap px-6 font-heading text-xs font-extrabold uppercase tracking-[0.3em] text-[#0A0A0C] sm:text-sm">Sem pausa <span class="text-[#FF007A]">✦</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAMAÇÃO -->
+    <section id="programacao" class="scroll-mt-24 border-b border-white/10 bg-[#0A0A0C]">
+      <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-[0.3em] text-[#FF007A]">Grade do dia</p>
+            <h2 class="mt-4 font-heading text-4xl font-extrabold uppercase leading-[0.95] tracking-tight sm:text-6xl">Programação</h2>
+          </div>
+          <p class="max-w-xs text-sm leading-relaxed text-white/50">
+            Horário de Brasília. A programação ao vivo se repete todos os dias — a madrugada é sempre da música.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="group relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-6 transition duration-300 hover:border-white/25 hover:bg-white/[0.05]">
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-mono text-[11px] tracking-[0.16em] text-white/45">00h — 06h</span>
+              <span class="text-[9px] font-semibold uppercase tracking-[0.18em] text-white/30">Automático</span>
+            </div>
+            <h3 class="mt-7 font-heading text-2xl font-bold leading-tight">Madrugada Neon</h3>
+            <p class="mt-1.5 text-sm text-white/50">Seleção da casa</p>
+            <div class="mt-6 h-px w-full bg-white/10 transition group-hover:bg-[#CCFF00]/50"></div>
+          </div>
+
+          <div class="group relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-6 transition duration-300 hover:border-white/25 hover:bg-white/[0.05]">
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-mono text-[11px] tracking-[0.16em] text-white/45">06h — 09h</span>
+              <span class="text-[9px] font-semibold uppercase tracking-[0.18em] text-white/30">Ao vivo</span>
+            </div>
+            <h3 class="mt-7 font-heading text-2xl font-bold leading-tight">Bom Dia, Bicha!</h3>
+            <p class="mt-1.5 text-sm text-white/50">Nanda Rios</p>
+            <div class="mt-6 h-px w-full bg-white/10 transition group-hover:bg-[#CCFF00]/50"></div>
+          </div>
+
+          <div class="group relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-6 transition duration-300 hover:border-white/25 hover:bg-white/[0.05]">
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-mono text-[11px] tracking-[0.16em] text-white/45">09h — 12h</span>
+              <span class="text-[9px] font-semibold uppercase tracking-[0.18em] text-white/30">Ao vivo</span>
+            </div>
+            <h3 class="mt-7 font-heading text-2xl font-bold leading-tight">Manhã Arco-Íris</h3>
+            <p class="mt-1.5 text-sm text-white/50">Luan Prisma</p>
+            <div class="mt-6 h-px w-full bg-white/10 transition group-hover:bg-[#CCFF00]/50"></div>
+          </div>
+
+          <div class="group relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-6 transition duration-300 hover:border-white/25 hover:bg-white/[0.05]">
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-mono text-[11px] tracking-[0.16em] text-white/45">12h — 15h</span>
+              <span class="text-[9px] font-semibold uppercase tracking-[0.18em] text-white/30">Ao vivo</span>
+            </div>
+            <h3 class="mt-7 font-heading text-2xl font-bold leading-tight">Almoço Pop</h3>
+            <p class="mt-1.5 text-sm text-white/50">Valentina Cruz</p>
+            <div class="mt-6 h-px w-full bg-white/10 transition group-hover:bg-[#CCFF00]/50"></div>
+          </div>
+
+          <div class="group relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-6 transition duration-300 hover:border-white/25 hover:bg-white/[0.05]">
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-mono text-[11px] tracking-[0.16em] text-white/45">15h — 18h</span>
+              <span class="text-[9px] font-semibold uppercase tracking-[0.18em] text-white/30">Ao vivo</span>
+            </div>
+            <h3 class="mt-7 font-heading text-2xl font-bold leading-tight">Tarde Deluxe</h3>
+            <p class="mt-1.5 text-sm text-white/50">Rafa Monteiro</p>
+            <div class="mt-6 h-px w-full bg-white/10 transition group-hover:bg-[#CCFF00]/50"></div>
+          </div>
+
+          <div class="group relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-6 transition duration-300 hover:border-white/25 hover:bg-white/[0.05]">
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-mono text-[11px] tracking-[0.16em] text-white/45">18h — 21h</span>
+              <span class="text-[9px] font-semibold uppercase tracking-[0.18em] text-white/30">Ao vivo</span>
+            </div>
+            <h3 class="mt-7 font-heading text-2xl font-bold leading-tight">Hora do Rush</h3>
+            <p class="mt-1.5 text-sm text-white/50">Luan Prisma</p>
+            <div class="mt-6 h-px w-full bg-white/10 transition group-hover:bg-[#CCFF00]/50"></div>
+          </div>
+
+          <div class="group relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-6 transition duration-300 hover:border-white/25 hover:bg-white/[0.05]">
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-mono text-[11px] tracking-[0.16em] text-white/45">21h — 00h</span>
+              <span class="text-[9px] font-semibold uppercase tracking-[0.18em] text-white/30">Automático</span>
+            </div>
+            <h3 class="mt-7 font-heading text-2xl font-bold leading-tight">Club Night</h3>
+            <p class="mt-1.5 text-sm text-white/50">Set da casa</p>
+            <div class="mt-6 h-px w-full bg-white/10 transition group-hover:bg-[#CCFF00]/50"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCUTORES -->
+    <section id="locutores" class="scroll-mt-24 border-b border-white/10 bg-[#07070A]">
+      <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-[0.3em] text-[#CCFF00]">Quem segura o microfone</p>
+            <h2 class="mt-4 font-heading text-4xl font-extrabold uppercase leading-[0.95] tracking-tight sm:text-6xl">Locutores</h2>
+          </div>
+          <p class="max-w-xs text-sm leading-relaxed text-white/50">
+            Vozes que fazem a rádio acontecer, todos os dias, ao vivo.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-5 md:grid-cols-3">
+          <article class="group relative h-[420px] overflow-hidden rounded-[1.75rem] border border-white/10">
+            <img
+              src="https://media.base44.com/images/public/6b0f65106dbc6eda104392da/ef7fcafa8122ffcc2b4f40393ef8f004_generated_649434fc.png"
+              alt="Nanda Rios"
+              class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#07070A] via-[#07070A]/30 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 p-6">
+              <p class="text-[9px] font-bold uppercase tracking-[0.24em] text-[#CCFF00]">Bom Dia, Bicha! · 06h às 09h</p>
+              <h3 class="mt-2 font-display text-3xl italic leading-tight">Nanda Rios</h3>
+              <p class="mt-2 text-sm leading-relaxed text-white/60">
+                Acorda o Brasil com deboche, pop e notícia boa antes do primeiro café.
+              </p>
+            </div>
+          </article>
+
+          <article class="group relative h-[420px] overflow-hidden rounded-[1.75rem] border border-white/10">
+            <img
+              src="https://media.base44.com/images/public/6b0f65106dbc6eda104392da/aa108720a99458d8e183c2915f71c9b8_generated_d1b95aaa.png"
+              alt="Luan Prisma"
+              class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#07070A] via-[#07070A]/30 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 p-6">
+              <p class="text-[9px] font-bold uppercase tracking-[0.24em] text-[#CCFF00]">Manhã Arco-Íris · 09h às 12h</p>
+              <h3 class="mt-2 font-display text-3xl italic leading-tight">Luan Prisma</h3>
+              <p class="mt-2 text-sm leading-relaxed text-white/60">
+                Curadoria de pop nacional, funk e house — com aquele comentário que ninguém pediu.
+              </p>
+            </div>
+          </article>
+
+          <article class="group relative h-[420px] overflow-hidden rounded-[1.75rem] border border-white/10">
+            <img
+              src="https://media.base44.com/images/public/6b0f65106dbc6eda104392da/04128d6b9a9b26a6e1e1f3af75c1d4d0_generated_296bab51.png"
+              alt="Valentina Cruz"
+              class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#07070A] via-[#07070A]/30 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 p-6">
+              <p class="text-[9px] font-bold uppercase tracking-[0.24em] text-[#CCFF00]">Almoço Pop · 12h às 15h</p>
+              <h3 class="mt-2 font-display text-3xl italic leading-tight">Valentina Cruz</h3>
+              <p class="mt-2 text-sm leading-relaxed text-white/60">
+                Clássicos dos anos 2000, divas eternas e histórias que só ela conta.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="mt-5 grid gap-5 overflow-hidden rounded-[1.75rem] border border-white/10 bg-white/[0.03] md:grid-cols-[1fr_0.9fr]">
+          <div class="p-8 sm:p-10">
+            <p class="text-[9px] font-bold uppercase tracking-[0.24em] text-[#FF007A]">21h às 00h · set da casa</p>
+            <h3 class="mt-3 font-display text-4xl italic leading-tight sm:text-5xl">Club Night</h3>
+            <p class="mt-4 max-w-md text-sm leading-relaxed text-white/60">
+              Set contínuo, sem intervalo e sem locução. House, disco e pop de pista para fechar o dia dançando — do jeito que a gente gosta.
+            </p>
+          </div>
+          <img
+            src="https://media.base44.com/images/public/6b0f65106dbc6eda104392da/1b59ab9a3aa2899e3c8c195e4105e01f_generated_c08a34fe.png"
+            alt="Club Night"
+            class="h-64 w-full object-cover md:h-full"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- PEDIDOS -->
+    <section id="pedidos" class="scroll-mt-24 border-b border-white/10 bg-[#0A0A0C]">
+      <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
+        <div class="grid gap-12 lg:grid-cols-[1fr_0.85fr]">
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-[0.3em] text-[#CCFF00]">Interatividade</p>
+            <h2 class="mt-4 font-heading text-4xl font-extrabold uppercase leading-[0.95] tracking-tight sm:text-6xl">
+              Pedir música
+            </h2>
+            <p class="mt-4 max-w-md text-sm leading-relaxed text-white/55">
+              Mande seu pedido ou recado para entrar na programação.
+            </p>
+          </div>
+
+          <form id="pedido-form" class="space-y-4 rounded-[1.75rem] border border-white/10 bg-white/[0.03] p-6 sm:p-8">
+            <div>
+              <label for="listener-name" class="block text-[11px] font-bold uppercase tracking-[0.18em] text-white/65">Seu nome ou arroba</label>
+              <input
+                id="listener-name"
+                type="text"
+                required
+                placeholder="@ouvinte"
+                class="mt-2 w-full rounded-xl border border-white/15 bg-[#0A0A0C] px-4 py-3 text-sm text-white placeholder-white/30 focus:border-[#CCFF00] focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="song-request" class="block text-[11px] font-bold uppercase tracking-[0.18em] text-white/65">Música / Artista</label>
+              <input
+                id="song-request"
+                type="text"
+                required
+                placeholder="Ex.: Pabllo Vittar — Alibi"
+                class="mt-2 w-full rounded-xl border border-white/15 bg-[#0A0A0C] px-4 py-3 text-sm text-white placeholder-white/30 focus:border-[#CCFF00] focus:outline-none"
+              />
+            </div>
+
+            <button
+              type="submit"
+              class="w-full rounded-full bg-[#CCFF00] px-6 py-3.5 text-xs font-extrabold uppercase tracking-[0.18em] text-[#0A0A0C] transition hover:brightness-110"
+            >
+              Enviar pedido
+            </button>
+
+            <p id="pedido-feedback" class="hidden text-xs text-[#CCFF00]"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PLAYER FIXO INFERIOR -->
+  <div class="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-[#0A0A0C]/90 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-3 lg:px-10">
+      <div class="flex min-w-0 items-center gap-3">
+        <button
+          type="button"
+          data-radio-toggle
+          aria-label="Play ou Pause"
+          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FF007A] text-white transition hover:scale-105"
+        >
+          <span data-mini-icon>▶</span>
+        </button>
+        <div class="min-w-0">
+          <p id="mini-title" class="truncate font-heading text-sm font-bold">GAY FM BRASIL</p>
+          <p id="mini-status" class="truncate text-xs text-white/50">Clique em ouvir para iniciar o stream</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <label for="volume-range" class="hidden text-[10px] uppercase tracking-[0.18em] text-white/50 sm:inline">Vol</label>
+        <input
+          id="volume-range"
+          type="range"
+          min="0"
+          max="1"
+          step="0.05"
+          value="0.85"
+          class="w-24 accent-[#CCFF00]"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- Substitua STREAM_URL pela URL real do seu servidor de áudio (Icecast/Shoutcast/AzuraCast) -->
+  <audio id="radio-audio" preload="none"></audio>
+
+  <script>
+    const STREAM_URL = ''; // Ex.: 'https://seu-servidor/radio.mp3'
+    const NOW_PLAYING_URL = ''; // Opcional: endpoint JSON de músicas tocando agora
+
+    const audio = document.getElementById('radio-audio');
+    const toggleButtons = document.querySelectorAll('[data-radio-toggle]');
+    const headerLabel = document.querySelector('[data-header-label]');
+    const heroStatus = document.querySelector('[data-hero-status]');
+    const heroPlay = document.querySelector('[data-hero-play]');
+    const heroPause = document.querySelector('[data-hero-pause]');
+    const miniIcon = document.querySelector('[data-mini-icon]');
+    const miniStatus = document.getElementById('mini-status');
+    const eqBars = document.getElementById('eq-bars');
+    const volumeRange = document.getElementById('volume-range');
+
+    let isPlaying = false;
+
+    function syncPlayerUI(playing, customMessage) {
+      isPlaying = playing;
+      if (headerLabel) headerLabel.textContent = playing ? 'Pausar' : 'Ouvir';
+      if (heroStatus) heroStatus.textContent = playing ? 'Ao vivo agora' : 'Ouvir ao vivo';
+      if (heroPlay) heroPlay.classList.toggle('hidden', playing);
+      if (heroPause) heroPause.classList.toggle('hidden', !playing);
+      if (miniIcon) miniIcon.textContent = playing ? '❚❚' : '▶';
+      if (eqBars) eqBars.classList.toggle('eq-playing', playing);
+      if (miniStatus) {
+        miniStatus.textContent =
+          customMessage || (playing ? 'Transmitindo ao vivo' : 'Pausado');
+      }
+    }
+
+    async function toggleRadio() {
+      if (!isPlaying) {
+        if (!STREAM_URL) {
+          syncPlayerUI(false, 'Configure STREAM_URL no script para reproduzir o áudio');
+          return;
+        }
+        try {
+          if (audio.src !== STREAM_URL) {
+            audio.src = STREAM_URL;
+          }
+          await audio.play();
+          syncPlayerUI(true);
+        } catch (err) {
+          syncPlayerUI(false, 'Não foi possível iniciar o stream');
+        }
+      } else {
+        audio.pause();
+        syncPlayerUI(false);
+      }
+    }
+
+    toggleButtons.forEach((btn) => btn.addEventListener('click', toggleRadio));
+
+    if (volumeRange) {
+      audio.volume = Number(volumeRange.value);
+      volumeRange.addEventListener('input', () => {
+        audio.volume = Number(volumeRange.value);
+      });
+    }
+
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+        menuBtn.setAttribute('aria-expanded', String(!expanded));
+        mobileMenu.classList.toggle('hidden', expanded);
+      });
+      document.querySelectorAll('.mobile-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    const pedidoForm = document.getElementById('pedido-form');
+    const pedidoFeedback = document.getElementById('pedido-feedback');
+    if (pedidoForm && pedidoFeedback) {
+      pedidoForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('listener-name').value.trim();
+        const song = document.getElementById('song-request').value.trim();
+        pedidoFeedback.textContent = `Pedido registrado: "${song}" por ${name}. (Ligue este formulário ao seu backend/API para salvar os pedidos.)`;
+        pedidoFeedback.classList.remove('hidden');
+        pedidoForm.reset();
+      });
+    }
+
+    if (NOW_PLAYING_URL) {
+      fetch(NOW_PLAYING_URL)
+        .then((res) => res.json())
+        .then((data) => {
+          if (data?.title) {
+            document.getElementById('now-playing-title').textContent = data.title;
+          }
+          if (data?.artist) {
+            document.getElementById('now-playing-artist').textContent = data.artist;
+          }
+        })
+        .catch(() => {});
+    }
+  </script>
+</body>
+</html>
